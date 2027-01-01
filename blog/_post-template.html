@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--
+  Blog post template. GitHub Pages does not publish files that start with "_".
+  1. Copy this file to blog/your-post-slug.html (it goes live at /blog/your-post-slug).
+  2. Replace POST-SLUG, POST TITLE, POST DESCRIPTION, YYYY-MM-DD, "Month D, YYYY",
+     INTRO, and each QUESTION / ANSWER, in the head and in the body.
+  3. Add the post to blog/index.html and sitemap.xml.
+  4. Delete this comment from the copy.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POST TITLE | RHOMURL</title>
+    <meta name="description" content="POST DESCRIPTION">
+    <meta name="author" content="Rhomuel Brian Macahilig">
+    <link rel="canonical" href="https://rhomuel.com/blog/POST-SLUG">
+    <link rel="icon" type="image/jpeg" href="/assets/rhomurl_pfp.jpg">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://rhomuel.com/blog/POST-SLUG">
+    <meta property="og:site_name" content="RHOMURL">
+    <meta property="og:title" content="POST TITLE">
+    <meta property="og:description" content="POST DESCRIPTION">
+    <meta property="og:image" content="https://rhomuel.com/assets/rhomurl_pfp.jpg">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="POST TITLE">
+    <meta name="twitter:description" content="POST DESCRIPTION">
+    <meta name="twitter:image" content="https://rhomuel.com/assets/rhomurl_pfp.jpg">
+
+    <!-- Article data: keep title, description and dates the same as the page -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "POST TITLE",
+      "description": "POST DESCRIPTION",
+      "image": "https://rhomuel.com/assets/rhomurl_pfp.jpg",
+      "datePublished": "YYYY-MM-DD",
+      "dateModified": "YYYY-MM-DD",
+      "mainEntityOfPage": "https://rhomuel.com/blog/POST-SLUG",
+      "author": {
+        "@type": "Person",
+        "@id": "https://rhomuel.com/#person",
+        "name": "Rhomuel Brian Macahilig",
+        "url": "https://rhomuel.com"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://rhomuel.com/#person",
+        "name": "Rhomuel Brian Macahilig",
+        "url": "https://rhomuel.com"
+      }
+    }
+    </script>
+
+    <!-- FAQ data: every question and answer here must also be visible on the page -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "QUESTION 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ANSWER 1"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "QUESTION 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ANSWER 2"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="/assets/blog.css">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">RHO<span>MURL</span></a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/#services" class="nav-link">Services</a>
+                <a href="/#system" class="nav-link">System</a>
+                <a href="/#portfolio" class="nav-link">Portfolio</a>
+                <a href="/#network" class="nav-link">Network</a>
+                <a href="/blog/" class="nav-link active">Blog</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Open menu">
+                <i class="ri-menu-line"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileClose" aria-label="Close menu">
+            <i class="ri-close-line"></i>
+        </button>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#services" class="nav-link">Services</a>
+        <a href="/#system" class="nav-link">System</a>
+        <a href="/#portfolio" class="nav-link">Portfolio</a>
+        <a href="/blog/" class="nav-link active">Blog</a>
+        <a href="/#contact" class="nav-link">Contact</a>
+    </div>
+
+    <main>
+        <article class="blog-wrap">
+            <span class="section-label">Blog</span>
+            <h1 class="blog-title">POST TITLE</h1>
+            <p class="blog-meta">By Rhomuel Brian Macahilig · <time datetime="YYYY-MM-DD">Month D, YYYY</time></p>
+
+            <div class="post-body">
+                <p>INTRO</p>
+
+                <!-- One H2 per question. Open with a direct answer, then the detail. -->
+                <h2>QUESTION 1?</h2>
+                <p>ANSWER 1</p>
+
+                <h2>QUESTION 2?</h2>
+                <p>ANSWER 2</p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 RHOMURL. Building Systems That Scale.</p>
+    </footer>
+
+    <script src="/assets/blog.js"></script>
+</body>
+</html>
