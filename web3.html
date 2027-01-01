@@ -263,6 +263,25 @@
         }
 
         @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .header-left {
+                text-align: center;
+            }
+
+            .profile-image {
+                width: 180px;
+                height: 180px;
+            }
+
+            .contact-info a {
+                display: block;
+                margin: 6px 0;
+            }
+
             .header-content h1 {
                 font-size: 2rem;
             }
@@ -388,7 +407,8 @@
 
     <footer>
         <div class="container">
-            <p>© 2024 Rhomuel Brian Macahilig. All rights reserved.</p>
+            <p><a href="/" style="color: var(--secondary-color);">rhomuel.com</a> · <a href="/links" style="color: var(--secondary-color);">Links</a></p>
+            <p>© 2027 Rhomuel Brian Macahilig. All rights reserved.</p>
         </div>
     </footer>
 </body>

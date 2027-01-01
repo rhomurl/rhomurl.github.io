@@ -115,7 +115,7 @@
             --accent-dark: #92400e;
             --text-primary: #fafafa;
             --text-secondary: #a3a3a3;
-            --text-muted: #737373;
+            --text-muted: #8c8c8c;
             --border: #333333;
             --gradient-primary: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
             --gradient-glow: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
@@ -946,7 +946,7 @@
             background: var(--bg-elevated);
             border-radius: 6px;
             font-size: 12px;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             transition: all 0.3s ease;
         }
 
@@ -968,6 +968,11 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             margin-bottom: 12px;
+        }
+
+        /* Hide the whole block while none of its images load */
+        .portfolio-proof:not(:has(.proof-item:not([style*="display: none"]))) {
+            display: none;
         }
 
         .proof-row {
@@ -1336,6 +1341,30 @@
             font-size: 14px;
         }
 
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 28px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-links a:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+
         .bir-badge {
             display: inline-block;
             margin-bottom: 20px;
@@ -1562,7 +1591,13 @@
                     </div>
                     <div class="hero-trust">
                         <div class="hero-trust-label">Trusted by teams at</div>
-                        <div class="hero-trust-brands" id="heroTrustBrands"></div>
+                        <div class="hero-trust-brands" id="heroTrustBrands">
+                            <img class="brand-logo" src="assets/logos/base.png" alt="Base Philippines" loading="lazy">
+                            <img class="brand-logo" src="assets/logos/blockchainspace.png" alt="BlockchainSpace" loading="lazy">
+                            <img class="brand-logo" src="assets/logos/ancient8.png" alt="Ancient8" loading="lazy">
+                            <img class="brand-logo" src="assets/logos/coredao.png" alt="CoreDAO" loading="lazy">
+                            <img class="brand-logo" src="assets/logos/galaxy-fight-club.png" alt="Galaxy Fight Club" loading="lazy">
+                        </div>
                     </div>
                 </div>
                 <div class="hero-image">
@@ -1682,7 +1717,104 @@
                 </p>
             </div>
 
-            <div class="tools-grid" id="toolsGrid"></div>
+            <div class="tools-grid" id="toolsGrid">
+                <div class="tool-item reveal">
+                    <div class="tool-icon">
+                        <i class="ri-flow-chart">
+                        </i>
+                    </div>
+                    <span class="tool-name">n8n</span>
+                    <span class="tool-category">Automation</span>
+                </div>
+                <div class="tool-item reveal reveal-delay-1">
+                    <div class="tool-icon">
+                        <i class="ri-settings-3-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">Make</span>
+                    <span class="tool-category">Automation</span>
+                </div>
+                <div class="tool-item reveal reveal-delay-2">
+                    <div class="tool-icon">
+                        <i class="ri-flashlight-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">Zapier</span>
+                    <span class="tool-category">Automation</span>
+                </div>
+                <div class="tool-item reveal reveal-delay-3">
+                    <div class="tool-icon">
+                        <i class="ri-sparkling-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">Claude AI</span>
+                    <span class="tool-category">AI</span>
+                </div>
+                <div class="tool-item reveal">
+                    <div class="tool-icon">
+                        <i class="ri-openai-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">ChatGPT</span>
+                    <span class="tool-category">AI</span>
+                </div>
+                <div class="tool-item reveal reveal-delay-1">
+                    <div class="tool-icon">
+                        <i class="ri-database-2-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">Airtable</span>
+                    <span class="tool-category">Data</span>
+                </div>
+                <div class="tool-item reveal reveal-delay-2">
+                    <div class="tool-icon">
+                        <i class="ri-discord-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">Discord</span>
+                    <span class="tool-category">Community</span>
+                </div>
+                <div class="tool-item reveal reveal-delay-3">
+                    <div class="tool-icon">
+                        <i class="ri-telegram-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">Telegram</span>
+                    <span class="tool-category">Community</span>
+                </div>
+                <div class="tool-item reveal">
+                    <div class="tool-icon">
+                        <i class="ri-nodejs-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">Node.js</span>
+                    <span class="tool-category">Development</span>
+                </div>
+                <div class="tool-item reveal reveal-delay-1">
+                    <div class="tool-icon">
+                        <i class="ri-code-s-slash-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">Python</span>
+                    <span class="tool-category">Development</span>
+                </div>
+                <div class="tool-item reveal reveal-delay-2">
+                    <div class="tool-icon">
+                        <i class="ri-braces-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">REST APIs</span>
+                    <span class="tool-category">Development</span>
+                </div>
+                <div class="tool-item reveal reveal-delay-3">
+                    <div class="tool-icon">
+                        <i class="ri-bank-card-fill">
+                        </i>
+                    </div>
+                    <span class="tool-name">Stripe</span>
+                    <span class="tool-category">Payments</span>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1697,11 +1829,240 @@
                 </p>
             </div>
 
-            <div class="portfolio-grid" id="portfolioGrid"></div>
+            <div class="portfolio-grid" id="portfolioGrid">
+                <div class="portfolio-card featured reveal">
+                    <div class="portfolio-image">
+                        <div class="portfolio-image-fallback">AI</div>
+                        <img src="assets/portfolio/confidential.png" alt="Confidential Client (under NDA)" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-company">Confidential Client (under NDA)</div>
+                        <h3 class="portfolio-title">AI Automation Specialist</h3>
+                        <div class="portfolio-results">
+                            <h4>Results</h4>
+                            <ul>
+                                <li>60+ hours/month of manual operations removed</li>
+                                <li>Auto-ticketing, auto-verification &amp; incident alerts</li>
+                                <li>Founder productivity automations</li>
+                                <li>Custom Discord workflow automation</li>
+                            </ul>
+                        </div>
+                        <div class="portfolio-proof">
+                            <h4>Receipts</h4>
+                            <div class="proof-row">
+                                <a href="assets/proof/confidential/workflow-1-full.png" class="proof-item" data-lightbox data-caption="n8n automation workflow (names redacted)">
+                                    <img src="assets/proof/confidential/workflow-1-thumb.png" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                </a>
+                                <a href="assets/proof/confidential/workflow-2-full.png" class="proof-item" data-lightbox data-caption="Auto-ticketing flow (names redacted)">
+                                    <img src="assets/proof/confidential/workflow-2-thumb.png" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                </a>
+                                <a href="assets/proof/confidential/dashboard-full.png" class="proof-item" data-lightbox data-caption="Hours-saved tracking dashboard">
+                                    <img src="assets/proof/confidential/dashboard-thumb.png" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-systems">
+                            <h4>Systems Built</h4>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">AI Agents</span>
+                                <span class="portfolio-tag">n8n Workflows</span>
+                                <span class="portfolio-tag">Custom Bots</span>
+                                <span class="portfolio-tag">CRM Integration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card featured reveal reveal-delay-1">
+                    <div class="portfolio-image">
+                        <div class="portfolio-image-fallback">B</div>
+                        <img src="assets/portfolio/blockchainspace.jpg" alt="BlockchainSpace / YEY.tech" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-company">BlockchainSpace / YEY.tech</div>
+                        <h3 class="portfolio-title">BizDev Associate → Lead Mod → Bot Master</h3>
+                        <div class="portfolio-results">
+                            <h4>Results</h4>
+                            <ul>
+                                <li>Grew community by 1,600+ unique members</li>
+                                <li>350+ active weekly communicators achieved</li>
+                                <li>Supervised team of 4 moderators</li>
+                                <li>Secured podcast guests &amp; whitelist spots</li>
+                            </ul>
+                        </div>
+                        <div class="portfolio-proof">
+                            <h4>Events &amp; Campaigns I Ran</h4>
+                            <div class="proof-row">
+                                <a href="assets/proof/blockchainspace/event-1-full.jpg" class="proof-item" data-lightbox data-caption="Community AMA / Twitter Space I hosted">
+                                    <img src="assets/proof/blockchainspace/event-1-thumb.jpg" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                </a>
+                                <a href="assets/proof/blockchainspace/campaign-1-full.jpg" class="proof-item" data-lightbox data-caption="Engagement campaign results">
+                                    <img src="assets/proof/blockchainspace/campaign-1-thumb.jpg" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                </a>
+                                <a href="assets/proof/blockchainspace/podcast-full.jpg" class="proof-item" data-lightbox data-caption="Podcast guest booking I secured">
+                                    <img src="assets/proof/blockchainspace/podcast-thumb.jpg" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-systems">
+                            <h4>Systems Built</h4>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Bot Management</span>
+                                <span class="portfolio-tag">Bilingual Support</span>
+                                <span class="portfolio-tag">Event Coordination</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card featured reveal reveal-delay-2">
+                    <div class="portfolio-image">
+                        <div class="portfolio-image-fallback">A</div>
+                        <img src="assets/portfolio/axcs.jpg" alt="AXCS Vision Guild" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-company">AXCS Vision Guild</div>
+                        <h3 class="portfolio-title">Founder &amp; Guild Leader</h3>
+                        <div class="portfolio-results">
+                            <h4>Results</h4>
+                            <ul>
+                                <li>Founded &amp; led 70+ scholar community</li>
+                                <li>Resolved 200+ support tickets</li>
+                                <li>Built onboarding &amp; cashout pipelines</li>
+                                <li>Bilingual support (Tagalog/English)</li>
+                            </ul>
+                        </div>
+                        <div class="portfolio-systems">
+                            <h4>Systems Built</h4>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Onboarding Flows</span>
+                                <span class="portfolio-tag">Cashout Pipeline</span>
+                                <span class="portfolio-tag">Scholar Management</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card reveal">
+                    <div class="portfolio-image">
+                        <div class="portfolio-image-fallback">B</div>
+                        <img src="assets/portfolio/base-ph.jpg" alt="Base Philippines" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-company">Base Philippines</div>
+                        <h3 class="portfolio-title">Contributor</h3>
+                        <div class="portfolio-results">
+                            <h4>Results</h4>
+                            <ul>
+                                <li>Based Builder Spirit Award (May 2025)</li>
+                                <li>Hosted 3 Base events with 200+ attendees</li>
+                                <li>PH Based Voices creator (Aug 2025)</li>
+                            </ul>
+                        </div>
+                        <div class="portfolio-proof">
+                            <h4>Receipts</h4>
+                            <div class="proof-row">
+                                <a href="assets/proof/base/event-1-full.jpg" class="proof-item" data-lightbox data-caption="Base PH event I hosted (200+ attendees)">
+                                    <img src="assets/proof/base/event-1-thumb.jpg" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                </a>
+                                <a href="assets/proof/base/award-full.jpg" class="proof-item" data-lightbox data-caption="Based Builder Spirit Award, May 2025">
+                                    <img src="assets/proof/base/award-thumb.jpg" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                </a>
+                                <a href="https://twitter.com/rhomurl" target="_blank" rel="noopener" class="proof-item">
+                                    <img src="assets/proof/base/video-thumb.jpg" alt="PH Based Voices video content" loading="lazy" onerror="this.parentElement.style.display='none'">
+                                    <span class="proof-play">
+                                        <i class="ri-play-circle-fill">
+                                        </i>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-systems">
+                            <h4>Focus Areas</h4>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Content Creation</span>
+                                <span class="portfolio-tag">Event Management</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card reveal reveal-delay-1">
+                    <div class="portfolio-image">
+                        <div class="portfolio-image-fallback">S</div>
+                        <img src="assets/portfolio/saints-of-la.jpg" alt="Saints of LA" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-company">Saints of LA</div>
+                        <h3 class="portfolio-title">Community Mod &amp; Discord Security</h3>
+                        <div class="portfolio-results">
+                            <h4>Results</h4>
+                            <ul>
+                                <li>Community growth: 200 → 2,500+ members</li>
+                                <li>Managed 500+ support tickets</li>
+                                <li>Zero-incident security during minting</li>
+                            </ul>
+                        </div>
+                        <div class="portfolio-systems">
+                            <h4>Focus Areas</h4>
+                            <div class="portfolio-tags">
+                                <span class="portfolio-tag">Discord Security</span>
+                                <span class="portfolio-tag">Minting Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card reveal reveal-delay-2">
+                    <div class="portfolio-image">
+                        <div class="portfolio-image-fallback">G</div>
+                        <img src="assets/portfolio/galaxy-fight-club.jpg" alt="Galaxy Fight Club" loading="lazy" onerror="this.style.display='none'">
+                    </div>
+                    <div class="portfolio-content">
+                        <div class="portfolio-company">Galaxy Fight Club</div>
+                        <h3 class="portfolio-title">Social Media Manager</h3>
+                        <div class="portfolio-results">
+                            <h4>Results</h4>
+                            <ul>
+                                <li>Weekly impressions: 8k → 20k+</li>
+                                <li>Engagement rate: 2-3% → 6%</li>
+                                <li>Bilingual content strategy</li>
+                            </ul>
+                        </div>
+                        <div class="portfolio-proof">
+                            <h4>Posts &amp; Content I Created</h4>
+                            <div class="proof-row">
+                                <a href="assets/proof/gfc/post-1-full.jpg" class="proof-item" data-lightbox data-caption="Top-performing thread. <a href='https://twitter.com/GalaxyFightClub' target='_blank' rel='noopener'>View live post →</a>">
+                                <img src="assets/proof/gfc/post-1-thumb.jpg" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                            </a>
+                            <a href="assets/proof/gfc/post-2-full.jpg" class="proof-item" data-lightbox data-caption="Campaign post, 20k+ impressions. <a href='https://twitter.com/GalaxyFightClub' target='_blank' rel='noopener'>View live post →</a>">
+                            <img src="assets/proof/gfc/post-2-thumb.jpg" alt="Screenshot" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        </a>
+                        <a href="https://twitter.com/GalaxyFightClub" target="_blank" rel="noopener" class="proof-item">
+                            <img src="assets/proof/gfc/video-thumb.jpg" alt="Campaign video content" loading="lazy" onerror="this.parentElement.style.display='none'">
+                            <span class="proof-play">
+                                <i class="ri-play-circle-fill">
+                                </i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="portfolio-systems">
+                    <h4>Focus Areas</h4>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Content Strategy</span>
+                        <span class="portfolio-tag">Analytics</span>
+                    </div>
+                </div>
+            </div>
+                </div>
+            </div>
 
             <div class="portfolio-more reveal">
                 <h4>Also worked with</h4>
-                <div class="portfolio-more-brands" id="moreBrands"></div>
+                <div class="portfolio-more-brands" id="moreBrands">
+                    <img class="brand-logo" src="assets/logos/ancient8.png" alt="Ancient8" loading="lazy">
+                    <img class="brand-logo" src="assets/logos/coredao.png" alt="CoreDAO" loading="lazy">
+                    <img class="brand-logo" src="assets/logos/lootify.png" alt="Lootify" loading="lazy">
+                    <img class="brand-logo" src="assets/logos/burning-dragons.png" alt="Burning Dragons" loading="lazy">
+                    <img class="brand-logo" src="assets/logos/pukecast.png" alt="Pukecast" loading="lazy">
+                    <img class="brand-logo" src="assets/logos/erovoutika.png" alt="Erovoutika" loading="lazy">
+                </div>
             </div>
         </div>
     </section>
@@ -1795,256 +2156,27 @@
         <a class="bir-badge" href="https://verify.bir.gov.ph/correspondence/64fb8f82ddb9428b8c7163b6255c3cc6" target="_blank" rel="noopener" title="Verify BIR registration">
             <img src="assets/bir-registered-2024.jpg" alt="BIR Registered 2024 seal, RSN 059RC20240000005700" width="280" height="106" loading="lazy">
         </a>
-        <p>© 2026 RHOMURL. Building Systems That Scale.</p>
+        <div class="footer-links">
+            <a href="/web3">Web3 Portfolio</a>
+            <a href="/links">Links</a>
+            <a href="/blog/">Blog</a>
+        </div>
+        <p>© 2027 RHOMURL. Building Systems That Scale.</p>
     </footer>
 
     <script>
 
-        /* ================================================================
-           SITE DATA — edit these arrays to update the page.
-           Adding a project = adding an object. No markup surgery needed.
-           ================================================================ */
-
-        const trustLogos = [
-            // Hero strip. Files: transparent PNG/SVG, 64px tall (displays at 32px)
-            { name: 'Base Philippines',  src: 'assets/logos/base.png' },
-            { name: 'BlockchainSpace',   src: 'assets/logos/blockchainspace.png' },
-            { name: 'Ancient8',          src: 'assets/logos/ancient8.png' },
-            { name: 'CoreDAO',           src: 'assets/logos/coredao.png' },
-            { name: 'Galaxy Fight Club', src: 'assets/logos/galaxy-fight-club.png' },
-        ];
-
-        const moreLogos = [
-            // "Also worked with" strip. Files: 80px tall (displays at 40px)
-            { name: 'Ancient8',        src: 'assets/logos/ancient8.png' },
-            { name: 'CoreDAO',         src: 'assets/logos/coredao.png' },
-            { name: 'Lootify',         src: 'assets/logos/lootify.png' },
-            { name: 'Burning Dragons', src: 'assets/logos/burning-dragons.png' },
-            { name: 'Pukecast',        src: 'assets/logos/pukecast.png' },
-            { name: 'Erovoutika',      src: 'assets/logos/erovoutika.png' },
-        ];
-
-        const tools = [
-            { name: 'n8n',        icon: 'ri-flow-chart',          category: 'Automation' },
-            { name: 'Make',       icon: 'ri-settings-3-fill',     category: 'Automation' },
-            { name: 'Zapier',     icon: 'ri-flashlight-fill',     category: 'Automation' },
-            { name: 'Claude AI',  icon: 'ri-sparkling-fill',      category: 'AI' },
-            { name: 'ChatGPT',    icon: 'ri-openai-fill',         category: 'AI' },
-            { name: 'Airtable',   icon: 'ri-database-2-fill',     category: 'Data' },
-            { name: 'Discord',    icon: 'ri-discord-fill',        category: 'Community' },
-            { name: 'Telegram',   icon: 'ri-telegram-fill',       category: 'Community' },
-            { name: 'Node.js',    icon: 'ri-nodejs-fill',         category: 'Development' },
-            { name: 'Python',     icon: 'ri-code-s-slash-fill',   category: 'Development' },
-            { name: 'REST APIs',  icon: 'ri-braces-fill',         category: 'Development' },
-            { name: 'Stripe',     icon: 'ri-bank-card-fill',      category: 'Payments' },
-        ];
-
-        const portfolio = [
-            {
-                company: 'Confidential Client (under NDA)',
-                title: 'AI Automation Specialist',
-                featured: true,
-                image: 'assets/portfolio/confidential.png',
-                fallback: 'AI',
-                results: [
-                    '60+ hours/month of manual operations removed',
-                    'Auto-ticketing, auto-verification & incident alerts',
-                    'Founder productivity automations',
-                    'Custom Discord workflow automation',
-                ],
-                proofTitle: 'Receipts',
-                proof: [
-                    { thumb: 'assets/proof/confidential/workflow-1-thumb.png', full: 'assets/proof/confidential/workflow-1-full.png', caption: 'n8n automation workflow (names redacted)' },
-                    { thumb: 'assets/proof/confidential/workflow-2-thumb.png', full: 'assets/proof/confidential/workflow-2-full.png', caption: 'Auto-ticketing flow (names redacted)' },
-                    { thumb: 'assets/proof/confidential/dashboard-thumb.png',  full: 'assets/proof/confidential/dashboard-full.png',  caption: 'Hours-saved tracking dashboard' },
-                ],
-                systemsTitle: 'Systems Built',
-                tags: ['AI Agents', 'n8n Workflows', 'Custom Bots', 'CRM Integration'],
-            },
-            {
-                company: 'BlockchainSpace / YEY.tech',
-                title: 'BizDev Associate → Lead Mod → Bot Master',
-                featured: true,
-                image: 'assets/portfolio/blockchainspace.jpg',
-                fallback: 'B',
-                results: [
-                    'Grew community by 1,600+ unique members',
-                    '334+ active weekly communicators achieved',
-                    'Supervised team of 4 moderators',
-                    'Secured podcast guests & whitelist spots',
-                ],
-                proofTitle: 'Events & Campaigns I Ran',
-                proof: [
-                    { thumb: 'assets/proof/blockchainspace/event-1-thumb.jpg',   full: 'assets/proof/blockchainspace/event-1-full.jpg',   caption: 'Community AMA / Twitter Space I hosted' },
-                    { thumb: 'assets/proof/blockchainspace/campaign-1-thumb.jpg', full: 'assets/proof/blockchainspace/campaign-1-full.jpg', caption: 'Engagement campaign results' },
-                    { thumb: 'assets/proof/blockchainspace/podcast-thumb.jpg',   full: 'assets/proof/blockchainspace/podcast-full.jpg',   caption: 'Podcast guest booking I secured' },
-                ],
-                systemsTitle: 'Systems Built',
-                tags: ['Bot Management', 'Bilingual Support', 'Event Coordination'],
-            },
-            {
-                company: 'AXCS Vision Guild',
-                title: 'Founder & Guild Leader',
-                featured: true,
-                image: 'assets/portfolio/axcs.jpg',
-                fallback: 'A',
-                results: [
-                    'Founded & led 70+ scholar community',
-                    'Resolved 200+ support tickets',
-                    'Built onboarding & cashout pipelines',
-                    'Bilingual support (Tagalog/English)',
-                ],
-                proof: [],
-                systemsTitle: 'Systems Built',
-                tags: ['Onboarding Flows', 'Cashout Pipeline', 'Scholar Management'],
-            },
-            {
-                company: 'Base Philippines',
-                title: 'Contributor',
-                featured: false,
-                image: 'assets/portfolio/base-ph.jpg',
-                fallback: 'B',
-                results: [
-                    'Based Builder Spirit Award (May 2025)',
-                    'Hosted 3 Base events with 200+ attendees',
-                    'PH Based Voices creator (Aug 2025)',
-                ],
-                proofTitle: 'Receipts',
-                proof: [
-                    { thumb: 'assets/proof/base/event-1-thumb.jpg', full: 'assets/proof/base/event-1-full.jpg', caption: 'Base PH event I hosted (200+ attendees)' },
-                    { thumb: 'assets/proof/base/award-thumb.jpg',   full: 'assets/proof/base/award-full.jpg',   caption: 'Based Builder Spirit Award, May 2025' },
-                    { thumb: 'assets/proof/base/video-thumb.jpg',   video: true, href: 'https://twitter.com/rhomurl', alt: 'PH Based Voices video content' },
-                ],
-                systemsTitle: 'Focus Areas',
-                tags: ['Content Creation', 'Event Management'],
-            },
-            {
-                company: 'Saints of LA',
-                title: 'Community Mod & Discord Security',
-                featured: false,
-                image: 'assets/portfolio/saints-of-la.jpg',
-                fallback: 'S',
-                results: [
-                    'Community growth: 200 → 2,500+ members',
-                    'Managed 500+ support tickets',
-                    'Zero-incident security during minting',
-                ],
-                proof: [],
-                systemsTitle: 'Focus Areas',
-                tags: ['Discord Security', 'Minting Support'],
-            },
-            {
-                company: 'Galaxy Fight Club',
-                title: 'Social Media Manager',
-                featured: false,
-                image: 'assets/portfolio/galaxy-fight-club.jpg',
-                fallback: 'G',
-                results: [
-                    'Weekly impressions: 8k → 20k+',
-                    'Engagement rate: 2-3% → 6%',
-                    'Bilingual content strategy',
-                ],
-                proofTitle: 'Posts & Content I Created',
-                proof: [
-                    { thumb: 'assets/proof/gfc/post-1-thumb.jpg', full: 'assets/proof/gfc/post-1-full.jpg', caption: "Top-performing thread. <a href='https://twitter.com/GalaxyFightClub' target='_blank' rel='noopener'>View live post →</a>" },
-                    { thumb: 'assets/proof/gfc/post-2-thumb.jpg', full: 'assets/proof/gfc/post-2-full.jpg', caption: "Campaign post, 20k+ impressions. <a href='https://twitter.com/GalaxyFightClub' target='_blank' rel='noopener'>View live post →</a>" },
-                    { thumb: 'assets/proof/gfc/video-thumb.jpg',  video: true, href: 'https://twitter.com/GalaxyFightClub', alt: 'Campaign video content' },
-                ],
-                systemsTitle: 'Focus Areas',
-                tags: ['Content Strategy', 'Analytics'],
-            },
-        ];
-
-        /* ================================================================
-           RENDERERS — you should rarely need to touch anything below.
-           ================================================================ */
-
-        const esc = (s) => String(s)
-            .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-            .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-
-        function renderLogos(list, containerId) {
-            document.getElementById(containerId).innerHTML = list.map(l =>
-                `<img class="brand-logo" src="${l.src}" alt="${esc(l.name)}" loading="lazy">`
-            ).join('');
-        }
-
-        function renderTools() {
-            document.getElementById('toolsGrid').innerHTML = tools.map((t, i) => {
-                const delay = i % 4 ? ` reveal-delay-${i % 4 > 3 ? 3 : i % 4}` : '';
-                return `
-                <div class="tool-item reveal${delay}">
-                    <div class="tool-icon"><i class="${t.icon}"></i></div>
-                    <span class="tool-name">${esc(t.name)}</span>
-                    <span class="tool-category">${esc(t.category)}</span>
-                </div>`;
-            }).join('');
-        }
-
-        function renderProof(p) {
-            if (!p.proof || !p.proof.length) return '';
-            const items = p.proof.map(item => {
-                if (item.video) {
-                    return `
-                        <a href="${item.href}" target="_blank" rel="noopener" class="proof-item">
-                            <img src="${item.thumb}" alt="${esc(item.alt || 'Video content')}" loading="lazy" onerror="this.parentElement.style.display='none'">
-                            <span class="proof-play"><i class="ri-play-circle-fill"></i></span>
-                        </a>`;
-                }
-                return `
-                    <a href="${item.full}" class="proof-item" data-lightbox data-caption="${(item.caption || '').replaceAll('"', '&quot;')}">
-                        <img src="${item.thumb}" alt="${esc(item.alt || 'Screenshot')}" loading="lazy" onerror="this.parentElement.style.display='none'">
-                    </a>`;
-            }).join('');
-            return `
-                <div class="portfolio-proof">
-                    <h4>${esc(p.proofTitle || 'Receipts')}</h4>
-                    <div class="proof-row">${items}</div>
-                </div>`;
-        }
-
-        function renderPortfolio() {
-            document.getElementById('portfolioGrid').innerHTML = portfolio.map((p, i) => {
-                const delay = i % 3 ? ` reveal-delay-${i % 3}` : '';
-                return `
-                <div class="portfolio-card${p.featured ? ' featured' : ''} reveal${delay}">
-                    <div class="portfolio-image">
-                        <div class="portfolio-image-fallback">${esc(p.fallback)}</div>
-                        <img src="${p.image}" alt="${esc(p.company)}" loading="lazy" onerror="this.style.display='none'">
-                    </div>
-                    <div class="portfolio-content">
-                        <div class="portfolio-company">${esc(p.company)}</div>
-                        <h3 class="portfolio-title">${esc(p.title)}</h3>
-                        <div class="portfolio-results">
-                            <h4>Results</h4>
-                            <ul>${p.results.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
-                        </div>
-                        ${renderProof(p)}
-                        <div class="portfolio-systems">
-                            <h4>${esc(p.systemsTitle || 'Focus Areas')}</h4>
-                            <div class="portfolio-tags">
-                                ${p.tags.map(t => `<span class="portfolio-tag">${esc(t)}</span>`).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        // Render everything before behaviors bind to the DOM
-        renderLogos(trustLogos, 'heroTrustBrands');
-        renderLogos(moreLogos, 'moreBrands');
-        renderTools();
-        renderPortfolio();
-
         // Logo fallback: swap missing image files for styled text
         document.querySelectorAll('.brand-logo').forEach(img => {
-            img.addEventListener('error', () => {
+            const swap = () => {
                 const span = document.createElement('span');
                 span.className = 'brand-logo-fallback';
                 span.textContent = img.alt;
                 img.replaceWith(span);
-            });
+            };
+            // The image may have failed before this script ran
+            if (img.complete && img.naturalWidth === 0) swap();
+            else img.addEventListener('error', swap);
         });
 
         // Navbar scroll effect
