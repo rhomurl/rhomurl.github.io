@@ -970,6 +970,11 @@
             margin-bottom: 12px;
         }
 
+        /* Hide the whole block while none of its images load */
+        .portfolio-proof:not(:has(.proof-item:not([style*="display: none"]))) {
+            display: none;
+        }
+
         .proof-row {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
