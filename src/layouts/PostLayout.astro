@@ -1,0 +1,177 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import pfp from '../assets/rhomurl_pfp.jpg';
+import JsonLd from '../components/JsonLd.astro';
+import PostList from '../components/PostList.astro';
+import { formatDate, isoDate, postPath, relatedPosts, tagPath, type Post } from '../lib/posts';
+import { AUTHOR, CALENDLY_URL, PERSON_ID, SITE_NAME, SITE_URL, defaultShareImage } from '../lib/site';
+import BlogLayout from './BlogLayout.astro';
+
+interface Props {
+  post: Post;
+  posts: Post[];
+  headings: MarkdownHeading[];
+}
+
+const { post, posts, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, author, tags, heroImage, faq } = post.data;
+
+// Stop the build on mistakes that would hurt the page quietly.
+if (headings.some(({ depth }) => depth === 1)) {
+  throw new Error(`${post.filePath}: the title is the only H1. Start sections with "## ".`);
+}
+if (/!\[\s*\]\(/.test(post.body ?? '')) {
+  throw new Error(`${post.filePath}: every image needs alt text, like ![what it shows](./images/file.png).`);
+}
+if (heroImage && (heroImage.src.width < 1200 || heroImage.src.height < 630)) {
+  throw new Error(`${post.filePath}: heroImage must be at least 1200x630, because it is also the share image.`);
+}
+
+const path = postPath(post);
+const url = SITE_URL + path;
+const modified = updatedDate ?? pubDate;
+// The answer under the H1 comes first, then the table of contents, then the sections.
+const html = await Astro.slots.render('default');
+const split = html.search(/<h2[\s>]/);
+const intro = split < 0 ? html : html.slice(0, split);
+const sections = split < 0 ? '' : html.slice(split);
+
+const related = relatedPosts(post, posts);
+
+const toc = headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => ({ slug, text }));
+if (faq.length) toc.push({ slug: 'faq', text: 'Frequently asked questions' });
+
+const share = heroImage && (await getImage({ src: heroImage.src, width: 1200, height: 630, format: 'jpg' }));
+const image =
+  share && heroImage
+    ? { url: new URL(share.src, SITE_URL).href, width: 1200, height: 630, alt: heroImage.alt }
+    : defaultShareImage;
+
+// The homepage's Person. Another author name gets its own entry without that @id.
+const isOwner = author === AUTHOR;
+const person = { '@type': 'Person', ...(isOwner && { '@id': PERSON_ID }), name: author, url: SITE_URL };
+
+const blogPosting = {
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: isoDate(pubDate),
+  dateModified: isoDate(modified),
+  author: person,
+  publisher: { '@type': 'Person', '@id': PERSON_ID, name: AUTHOR, url: SITE_URL },
+  image: image.url,
+  mainEntityOfPage: url,
+  ...(tags.length && { keywords: tags.join(', ') }),
+};
+
+const breadcrumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: 'Home', item: `${SITE_URL}/` },
+    { name: 'Blog', item: `${SITE_URL}/blog/` },
+    { name: title, item: url },
+  ].map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+};
+
+const faqPage = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+---
+
+<BlogLayout
+    title={`${title} | ${SITE_NAME}`}
+    ogTitle={title}
+    description={description}
+    path={path}
+    ogType="article"
+    image={image}
+    published={pubDate}
+    modified={modified}
+>
+    <Fragment slot="head">
+        <JsonLd data={blogPosting} />
+        <JsonLd data={breadcrumbs} />
+        {faq.length > 0 && <JsonLd data={faqPage} />}
+    </Fragment>
+
+    <article class="blog-wrap">
+        <a class="section-label" href="/blog/">Blog</a>
+        <h1 class="blog-title">{title}</h1>
+        <p class="blog-meta">
+            By {author} · <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+            {updatedDate && <> · Updated <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time></>}
+        </p>
+
+        {heroImage && (
+            <Image
+                class="post-hero"
+                src={heroImage.src}
+                alt={heroImage.alt}
+                widths={[760, 1520]}
+                sizes="(max-width: 800px) 100vw, 760px"
+                loading="eager"
+                fetchpriority="high"
+            />
+        )}
+
+        <div class="post-body">
+            <Fragment set:html={intro} />
+
+            {toc.length > 1 && (
+                <div class="toc" role="navigation" aria-label="On this page">
+                    <p>On this page</p>
+                    <ol>
+                        {toc.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+                    </ol>
+                </div>
+            )}
+
+            <Fragment set:html={sections} />
+
+            {faq.length > 0 && (
+                <section>
+                    <h2 id="faq">Frequently asked questions</h2>
+                    {faq.map(({ question, answer }) => (
+                        <h3>{question}</h3>
+                        <p>{answer}</p>
+                    ))}
+                </section>
+            )}
+        </div>
+
+        {tags.length > 0 && (
+            <ul class="post-tags" aria-label="Tags">
+                {tags.map((tag) => <li><a href={tagPath(tag)}>{tag}</a></li>)}
+            </ul>
+        )}
+
+        <aside class="author-box">
+            <Image src={pfp} alt={author} width={72} height={72} densities={[1, 2]} />
+            <div>
+                <p class="author-name"><a href="/" rel="author">{author}</a></p>
+                <p>I build AI automation and operations systems for coaches, startups, and Web3 teams.</p>
+            </div>
+        </aside>
+
+        <aside class="post-cta">
+            <h2>Your community shouldn't depend on manual effort.</h2>
+            <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn-primary">
+                <i class="ri-calendar-line"></i>
+                Book a Strategy Call
+            </a>
+        </aside>
+
+        {related.length > 0 && (
+            <section class="post-related">
+                <h2>Related posts</h2>
+                <PostList posts={related} heading="h3" />
+            </section>
+        )}
+    </article>
+</BlogLayout>

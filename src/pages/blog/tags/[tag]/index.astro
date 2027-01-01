@@ -1,0 +1,35 @@
+---
+import PostList from '../../../../components/PostList.astro';
+import BlogLayout from '../../../../layouts/BlogLayout.astro';
+import { getPosts, tagPath, tagSlug, type Post } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // First spelling wins, so "AI Agents" and "ai agents" share one page.
+  const names = new Map(posts.flatMap((post) => post.data.tags).reverse().map((tag) => [tagSlug(tag), tag]));
+  return [...names].map(([slug, name]) => ({
+    params: { tag: slug },
+    props: { name, posts: posts.filter((post) => post.data.tags.some((tag) => tagSlug(tag) === slug)) },
+  }));
+}
+
+interface Props {
+  name: string;
+  posts: Post[];
+}
+
+const { name, posts } = Astro.props;
+---
+
+<BlogLayout
+    title={`${name} articles | RHOMURL`}
+    ogTitle={`${name} articles`}
+    description={`Articles about ${name} by Rhomuel Brian Macahilig (RHOMURL).`}
+    path={tagPath(name)}
+>
+    <div class="blog-wrap">
+        <a class="section-label" href="/blog/">Blog</a>
+        <h1 class="blog-title">{name}</h1>
+        <PostList posts={posts} />
+    </div>
+</BlogLayout>
