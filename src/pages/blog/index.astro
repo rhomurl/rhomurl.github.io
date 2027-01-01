@@ -1,0 +1,20 @@
+---
+import PostList from '../../components/PostList.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<BlogLayout
+    title="Blog | RHOMURL"
+    ogTitle="Blog"
+    description="Articles by Rhomuel Brian Macahilig (RHOMURL) on AI automation and community operations."
+    path="/blog/"
+>
+    <div class="blog-wrap">
+        <span class="section-label">RHOMURL</span>
+        <h1 class="blog-title">Blog</h1>
+        {posts.length > 0 ? <PostList posts={posts} /> : <p class="blog-empty">No posts yet.</p>}
+    </div>
+</BlogLayout>

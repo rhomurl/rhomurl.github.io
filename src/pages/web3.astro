@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import pfp from '../assets/rhomurl_pfp.jpg';
+import BaseHead from '../components/BaseHead.astro';
+import '../styles/web3.css';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+    <BaseHead
+        title="Rhomuel Brian Macahilig - Portfolio"
+        description="Rhomuel Brian Macahilig's Web3 portfolio: 5+ years managing Discord and Telegram communities, Discord bot development, and server security."
+        path="/web3"
+    />
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="header-left">
+                <h1>RHOMUEL BRIAN MACAHILIG</h1>
+                <div class="contact-info">
+                    <a href="mailto:rhomuelm@gmail.com">rhomuelm@gmail.com</a>
+                    <a href="https://linkedin.com/in/rhomurl" target="_blank">linkedin.com/in/rhomurl</a>
+                </div>
+                <a href="https://calendly.com/rhomurl/30min" class="cta-button">Book a Call</a>
+            </div>
+            <Image src={pfp} alt="Rhomuel Brian Macahilig" class="profile-image" loading="eager" />
+        </div>
+    </header>
+
+    <section class="about">
+        <div class="container">
+            <p>With 5+ years of professional experience managing vibrant Discord/Telegram communities in the web3 space, I'm deeply passionate about web3, crypto, and metaverse. My expertise extends to Discord bot development, server security, and staying current with web3 trends to keep communities informed and safe.</p>
+        </div>
+    </section>
+
+    <section class="experience">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            
+            <div class="experience-item">
+                <h3>Community Moderator and Growth</h3>
+                <div class="date">BLOCKCHAINSPACE | 2 YEARS</div>
+                <ul>
+                    <li>Helped project reach 1,600+ new unique members in 5 months</li>
+                    <li>Reached 350+ new active communicators in Discord and Telegram channels</li>
+                    <li>Peaked to 100+ participants in game night for 3 months</li>
+                    <li>Managed Discord bot, security, and automation</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Social Media Manager</h3>
+                <div class="date">GALAXY FIGHT CLUB | 1 YEAR</div>
+                <ul>
+                    <li>Managed social media for a cross-IP PvP game with major partnerships</li>
+                    <li>Increased Twitter impressions from 8k to 20k+ per week</li>
+                    <li>Improved engagement rate from 2-3% to 6%</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Guild Leader and Founder</h3>
+                <div class="date">AXCS VISION GUILD | 2 YEARS</div>
+                <ul>
+                    <li>Managed over 70 scholars and handled 200+ support tickets</li>
+                    <li>Led onboarding/offboarding processes</li>
+                    <li>Managed announcements and cashout operations</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--secondary-color);">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Web3</h3>
+                    <p>Wallets, staking, smart contracts, fraud detection, forensics</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Discord Development</h3>
+                    <p>Node.js, Python, NoSQL, webhooks, Discord API, version control, cloud hosting</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Community Management</h3>
+                    <p>Building and engaging communities, managing Discord/Telegram servers, content creation</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Security</h3>
+                    <p>Spam and scam filtering, server rules enforcement, calm security handling</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <h3>BS in Information Technology</h3>
+                <p>AMA COMPUTER COLLEGE LIPA</p>
+                <p>2-time Dean's Lister</p>
+                <p>Developed an Ecommerce with Chatbot website for undergraduate thesis</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Build a Thriving Community?</h2>
+            <p>With expertise in managing vibrant Discord/Telegram communities, driving engagement, and ensuring security, I can help you cultivate an active and safe environment for your members. Let's discuss how we can grow your community together!</p>
+            <a href="https://calendly.com/rhomurl/30min" class="cta-button">Book a Strategy Call</a>
+        </div>
+    </section>
+
+    <div class="social-links">
+        <a href="https://twitter.com/rhomurl" target="_blank" title="Twitter">𝕏</a>
+        <a href="https://linkedin.com/in/rhomurl" target="_blank" title="LinkedIn">in</a>
+        <a href="https://t.me/rhomurl" target="_blank" title="Telegram">✉️</a>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><a href="/" style="color: var(--secondary-color);">rhomuel.com</a> · <a href="/links" style="color: var(--secondary-color);">Links</a></p>
+            <p>© 2027 Rhomuel Brian Macahilig. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

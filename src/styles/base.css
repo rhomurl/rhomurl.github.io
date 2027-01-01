@@ -1,4 +1,4 @@
-/* Shared styles for /blog/. Base, nav, mobile nav and footer are copied from index.html: keep them in step. */
+/* Shared by the homepage and the blog: colors, type, nav, buttons, footer. */
 :root {
     --bg-primary: #0a0a0a;
     --bg-secondary: #141414;
@@ -142,6 +142,53 @@ nav.scrolled {
     margin: 0 auto;
 }
 
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--bg-primary);
+    box-shadow: 0 4px 30px rgba(245, 158, 11, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sheen sweep on hover */
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.btn-primary:hover::after {
+    left: 130%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px rgba(245, 158, 11, 0.4);
+}
+
 .section-label {
     display: inline-block;
     font-size: 12px;
@@ -202,95 +249,4 @@ footer p {
     color: var(--text-primary);
     font-size: 30px;
     cursor: pointer;
-}
-
-/* Blog */
-main {
-    min-height: 80vh;
-    padding: 160px 40px 120px;
-}
-
-.blog-wrap {
-    max-width: 760px;
-    margin: 0 auto;
-}
-
-.blog-title {
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1.1;
-    margin-bottom: 20px;
-}
-
-.blog-meta, .blog-empty {
-    color: var(--text-muted);
-    font-size: 14px;
-}
-
-.post-list {
-    list-style: none;
-    margin-top: 50px;
-}
-
-.post-card {
-    display: block;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 30px;
-    margin-bottom: 20px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: border-color 0.3s ease;
-}
-
-.post-card:hover {
-    border-color: var(--accent);
-}
-
-.post-card h2 {
-    color: var(--text-primary);
-    font-size: 24px;
-    margin: 8px 0 10px;
-}
-
-.post-body {
-    margin-top: 40px;
-    color: var(--text-secondary);
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-.post-body h2 {
-    color: var(--text-primary);
-    font-size: 30px;
-    line-height: 1.25;
-    margin: 50px 0 16px;
-}
-
-.post-body p, .post-body ul, .post-body ol {
-    margin-bottom: 20px;
-}
-
-.post-body ul, .post-body ol {
-    padding-left: 24px;
-}
-
-.post-body a {
-    color: var(--primary);
-}
-
-.post-card:focus-visible, .post-body a:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 3px;
-}
-
-@media (max-width: 992px) {
-    .nav-links { display: none; }
-    .nav-mobile-toggle { display: block; }
-    .mobile-nav { display: flex; }
-}
-
-@media (max-width: 768px) {
-    .nav-container { padding: 0 20px; }
-    main { padding: 120px 20px 80px; }
 }
