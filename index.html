@@ -7,19 +7,96 @@
 
     <!-- Primary Meta Tags -->
     <meta name="title" content="RHOMURL | AI Automation & Community Operations Specialist">
-    <meta name="description" content="I build automated community infrastructures for coaches, startups, and Web3 teams. 60+ hours of manual work removed monthly. Trusted by Base, BlockchainSpace, Ancient8, and more.">
+    <meta name="description" content="I build automated community infrastructures for coaches, startups, and Web3 teams. 60+ hours of manual work removed monthly. Trusted by Base and more.">
     <meta name="author" content="Rhomuel Brian Macahilig">
     <meta name="keywords" content="RHOMURL, Web3, AI Automation, Community Management, Discord Bot, n8n, Community Operations">
 
+    <link rel="canonical" href="https://rhomuel.com/">
+    <link rel="icon" type="image/jpeg" href="/assets/rhomurl_pfp.jpg">
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rhomuel.com/">
+    <meta property="og:site_name" content="RHOMURL">
     <meta property="og:title" content="RHOMURL | AI Automation & Community Operations Specialist">
     <meta property="og:description" content="I build automated community infrastructures for coaches, startups, and Web3 teams. 60+ hours of manual work removed monthly.">
+    <meta property="og:image" content="https://rhomuel.com/assets/rhomurl_pfp.jpg">
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="Rhomuel Brian Macahilig">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="RHOMURL | AI Automation & Community Operations Specialist">
-    <meta property="twitter:description" content="I build automated community infrastructures for coaches, startups, and Web3 teams. 60+ hours of manual work removed monthly.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="RHOMURL | AI Automation & Community Operations Specialist">
+    <meta name="twitter:description" content="I build automated community infrastructures for coaches, startups, and Web3 teams. 60+ hours of manual work removed monthly.">
+    <meta name="twitter:image" content="https://rhomuel.com/assets/rhomurl_pfp.jpg">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://rhomuel.com/#person",
+          "name": "Rhomuel Brian Macahilig",
+          "alternateName": "RHOMURL",
+          "url": "https://rhomuel.com",
+          "image": "https://rhomuel.com/assets/rhomurl_pfp.jpg",
+          "jobTitle": "AI Automation and Community Operations Specialist",
+          "sameAs": [
+            "https://linkedin.com/in/rhomurl",
+            "https://github.com/rhomurl",
+            "https://x.com/rhomurl",
+            "https://t.me/rhomurl",
+            "https://tiktok.com/@rhomurl"
+          ]
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://rhomuel.com/#service",
+          "name": "RHOMURL",
+          "url": "https://rhomuel.com",
+          "image": "https://rhomuel.com/assets/rhomurl_pfp.jpg",
+          "email": "me@rhomuel.com",
+          "description": "AI automation and operations systems for coaches, startups, and Web3 teams",
+          "founder": {
+            "@id": "https://rhomuel.com/#person"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "What I Do",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "AI Automation",
+                  "description": "I build automations that eliminate 70–90% of repetitive operational tasks."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Community Operations",
+                  "description": "AI handles the repetitive work. Ops systems handle the complexity."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Content Creation",
+                  "description": "I create strategic content that builds authority, drives engagement, and turns followers into community members."
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -638,149 +715,6 @@
             content: '→';
             color: var(--primary);
             font-weight: 600;
-        }
-
-        /* RHO System Section */
-        #system {
-            background: var(--bg-secondary);
-            position: relative;
-        }
-
-        .system-intro {
-            text-align: center;
-            margin-bottom: 80px;
-        }
-
-        .system-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 72px;
-            font-weight: 800;
-            letter-spacing: -2px;
-            margin-bottom: 20px;
-        }
-
-        .system-logo span {
-            color: var(--primary);
-        }
-
-        .system-acronym {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-bottom: 30px;
-        }
-
-        .system-acronym-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .system-acronym-item span {
-            width: 30px;
-            height: 30px;
-            background: var(--gradient-primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: var(--bg-primary);
-        }
-
-        .system-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-
-        .system-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 40px;
-            text-align: center;
-            transition: all 0.4s ease;
-        }
-
-        .system-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(245, 158, 11, 0.1);
-        }
-
-        .system-card-letter {
-            width: 70px;
-            height: 70px;
-            background: var(--gradient-primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--bg-primary);
-            margin: 0 auto 25px;
-        }
-
-        .system-card h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .system-card-subtitle {
-            font-size: 13px;
-            color: var(--primary);
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-
-        .system-card p {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 25px;
-            line-height: 1.7;
-        }
-
-        .system-deliverables {
-            text-align: left;
-            background: var(--bg-secondary);
-            border-radius: 10px;
-            padding: 20px;
-        }
-
-        .system-deliverables h4 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-        }
-
-        .system-deliverables ul {
-            list-style: none;
-        }
-
-        .system-deliverables li {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-            padding-left: 15px;
-            position: relative;
-        }
-
-        .system-deliverables li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-size: 11px;
         }
 
         /* Tools Section */
@@ -1431,7 +1365,7 @@
             width: 100%;
             height: 100%;
             background: var(--bg-primary);
-            z-index: 999;
+            z-index: 1001; /* above nav, so the close button can be tapped */
             flex-direction: column;
             justify-content: center;
             align-items: center;
@@ -1479,7 +1413,7 @@
 
         /* Responsive */
         @media (max-width: 1200px) {
-            .services-grid, .system-grid, .portfolio-grid {
+            .services-grid, .portfolio-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
@@ -1541,7 +1475,7 @@
                 padding: 0 20px;
             }
 
-            .services-grid, .system-grid, .portfolio-grid {
+            .services-grid, .portfolio-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1551,11 +1485,6 @@
 
             .authority-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .system-acronym {
-                flex-direction: column;
-                gap: 15px;
             }
 
             .hero-image-wrapper {
@@ -1585,9 +1514,9 @@
             <div class="nav-links">
                 <a href="#hero" class="nav-link active">Home</a>
                 <a href="#services" class="nav-link">Services</a>
-                <a href="#system" class="nav-link">System</a>
                 <a href="#portfolio" class="nav-link">Portfolio</a>
                 <a href="#network" class="nav-link">Network</a>
+                <a href="/blog/" class="nav-link">Blog</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </div>
             <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Open menu">
@@ -1603,8 +1532,8 @@
         </button>
         <a href="#hero" class="nav-link">Home</a>
         <a href="#services" class="nav-link">Services</a>
-        <a href="#system" class="nav-link">System</a>
         <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="/blog/" class="nav-link">Blog</a>
         <a href="#contact" class="nav-link">Contact</a>
     </div>
 
@@ -1652,7 +1581,7 @@
         <div class="container">
             <div class="authority-grid">
                 <div class="authority-item reveal">
-                    <div class="authority-number">4+</div>
+                    <div class="authority-number">5+</div>
                     <div class="authority-label">Years in Web3, Gaming & Startups</div>
                 </div>
                 <div class="authority-item reveal reveal-delay-1">
@@ -1742,80 +1671,6 @@
         </div>
     </section>
 
-    <!-- RHO System Section -->
-    <section id="system">
-        <div class="container">
-            <div class="system-intro reveal">
-                <span class="section-label">My Framework</span>
-                <div class="system-logo">THE <span>RHO</span> SYSTEM</div>
-                <div class="system-acronym">
-                    <div class="system-acronym-item">
-                        <span>R</span> Retention
-                    </div>
-                    <div class="system-acronym-item">
-                        <span>H</span> Health
-                    </div>
-                    <div class="system-acronym-item">
-                        <span>O</span> Optimization
-                    </div>
-                </div>
-                <p class="section-subtitle">
-                    The framework behind every client build. Your community grows without increasing workload.
-                </p>
-            </div>
-
-            <div class="system-grid">
-                <div class="system-card reveal">
-                    <div class="system-card-letter">R</div>
-                    <h3>Retention Engineering</h3>
-                    <div class="system-card-subtitle">Keep Members Engaged</div>
-                    <p>Creating predictable engagement through systemized activation, event cycles, and automated onboarding.</p>
-                    <div class="system-deliverables">
-                        <h4>Deliverables</h4>
-                        <ul>
-                            <li>Auto-onboarding sequences</li>
-                            <li>Engagement loops & event cadence</li>
-                            <li>Retention dashboards</li>
-                            <li>Member segmentation</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="system-card reveal reveal-delay-1">
-                    <div class="system-card-letter">H</div>
-                    <h3>Health Protection</h3>
-                    <div class="system-card-subtitle">Safeguard Your Culture</div>
-                    <p>Building safety, culture, and moderation systems that keep the community stable and thriving.</p>
-                    <div class="system-deliverables">
-                        <h4>Deliverables</h4>
-                        <ul>
-                            <li>Moderation ladders</li>
-                            <li>Anti-scam workflows</li>
-                            <li>Incident detection bots</li>
-                            <li>Escalation protocols</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="system-card reveal reveal-delay-2">
-                    <div class="system-card-letter">O</div>
-                    <h3>Optimization & Automation</h3>
-                    <div class="system-card-subtitle">The Backbone of Scale</div>
-                    <p>Implementing AI-powered systems that handle repetitive tasks so you can focus on growth.</p>
-                    <div class="system-deliverables">
-                        <h4>Deliverables</h4>
-                        <ul>
-                            <li>AI agents & support workflows</li>
-                            <li>CRM integrations</li>
-                            <li>Founder productivity workflows</li>
-                            <li>24/7 automated responses</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Tools Section -->
     <section id="tools">
         <div class="container">
@@ -1859,7 +1714,7 @@
                     <span class="section-label">The Network</span>
                     <h2>Looking for creators or guilds in Web3 gaming?</h2>
                     <p>
-                        Four years across PH Web3 means I know who actually delivers. If you're launching a game or campaign and need vetted partners, I'll make the intro. No agency markup, no cold outreach roulette.
+                        Five years across PH Web3 means I know who actually delivers. If you're launching a game or campaign and need vetted partners, I'll make the intro. No agency markup, no cold outreach roulette.
                     </p>
                     <div class="network-chips">
                         <span class="network-chip"><i class="ri-mic-line"></i> Content Creators & KOLs</span>
@@ -2013,7 +1868,7 @@
                 image: 'assets/portfolio/blockchainspace.jpg',
                 fallback: 'B',
                 results: [
-                    'Grew community by 2,000+ unique members',
+                    'Grew community by 1,600+ unique members',
                     '334+ active weekly communicators achieved',
                     'Supervised team of 4 moderators',
                     'Secured podcast guests & whitelist spots',
