@@ -1341,6 +1341,30 @@
             font-size: 14px;
         }
 
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 28px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-links a:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 3px;
+        }
+
         .bir-badge {
             display: inline-block;
             margin-bottom: 20px;
@@ -2132,6 +2156,11 @@
         <a class="bir-badge" href="https://verify.bir.gov.ph/correspondence/64fb8f82ddb9428b8c7163b6255c3cc6" target="_blank" rel="noopener" title="Verify BIR registration">
             <img src="assets/bir-registered-2024.jpg" alt="BIR Registered 2024 seal, RSN 059RC20240000005700" width="280" height="106" loading="lazy">
         </a>
+        <div class="footer-links">
+            <a href="/web3">Web3 Portfolio</a>
+            <a href="/links">Links</a>
+            <a href="/blog/">Blog</a>
+        </div>
         <p>© 2026 RHOMURL. Building Systems That Scale.</p>
     </footer>
 
