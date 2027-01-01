@@ -8,10 +8,6 @@
 - Community Operations (secondary focus): moderation structures, anti-scam detection workflows, activation and retention pipelines, event cadence systems, incident response frameworks, cross-platform security protocols.
 - Content Creation: Twitter/X threads and posts, short-form video, content calendar management, brand voice development, educational content series.
 
-## Framework
-
-The RHO System: Retention, Health, Optimization.
-
 ## Facts
 
 - 5+ years in Web3, gaming, and startups
@@ -21,7 +17,7 @@ The RHO System: Retention, Health, Optimization.
 
 ## Key pages
 
-- [Home](https://rhomuel.com/): services, framework, tools, portfolio, and contact
+- [Home](https://rhomuel.com/): services, tools, portfolio, and contact
 - [Web3 portfolio](https://rhomuel.com/web3)
 - [Links](https://rhomuel.com/links)
 

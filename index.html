@@ -717,149 +717,6 @@
             font-weight: 600;
         }
 
-        /* RHO System Section */
-        #system {
-            background: var(--bg-secondary);
-            position: relative;
-        }
-
-        .system-intro {
-            text-align: center;
-            margin-bottom: 80px;
-        }
-
-        .system-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 72px;
-            font-weight: 800;
-            letter-spacing: -2px;
-            margin-bottom: 20px;
-        }
-
-        .system-logo span {
-            color: var(--primary);
-        }
-
-        .system-acronym {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-bottom: 30px;
-        }
-
-        .system-acronym-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .system-acronym-item span {
-            width: 30px;
-            height: 30px;
-            background: var(--gradient-primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: var(--bg-primary);
-        }
-
-        .system-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-
-        .system-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 40px;
-            text-align: center;
-            transition: all 0.4s ease;
-        }
-
-        .system-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(245, 158, 11, 0.1);
-        }
-
-        .system-card-letter {
-            width: 70px;
-            height: 70px;
-            background: var(--gradient-primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--bg-primary);
-            margin: 0 auto 25px;
-        }
-
-        .system-card h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .system-card-subtitle {
-            font-size: 13px;
-            color: var(--primary);
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-
-        .system-card p {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 25px;
-            line-height: 1.7;
-        }
-
-        .system-deliverables {
-            text-align: left;
-            background: var(--bg-secondary);
-            border-radius: 10px;
-            padding: 20px;
-        }
-
-        .system-deliverables h4 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-        }
-
-        .system-deliverables ul {
-            list-style: none;
-        }
-
-        .system-deliverables li {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-            padding-left: 15px;
-            position: relative;
-        }
-
-        .system-deliverables li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--primary);
-            font-size: 11px;
-        }
-
         /* Tools Section */
         #tools {
             background: var(--bg-primary);
@@ -1556,7 +1413,7 @@
 
         /* Responsive */
         @media (max-width: 1200px) {
-            .services-grid, .system-grid, .portfolio-grid {
+            .services-grid, .portfolio-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
@@ -1618,7 +1475,7 @@
                 padding: 0 20px;
             }
 
-            .services-grid, .system-grid, .portfolio-grid {
+            .services-grid, .portfolio-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1628,11 +1485,6 @@
 
             .authority-grid {
                 grid-template-columns: 1fr;
-            }
-
-            .system-acronym {
-                flex-direction: column;
-                gap: 15px;
             }
 
             .hero-image-wrapper {
@@ -1662,7 +1514,6 @@
             <div class="nav-links">
                 <a href="#hero" class="nav-link active">Home</a>
                 <a href="#services" class="nav-link">Services</a>
-                <a href="#system" class="nav-link">System</a>
                 <a href="#portfolio" class="nav-link">Portfolio</a>
                 <a href="#network" class="nav-link">Network</a>
                 <a href="/blog/" class="nav-link">Blog</a>
@@ -1681,7 +1532,6 @@
         </button>
         <a href="#hero" class="nav-link">Home</a>
         <a href="#services" class="nav-link">Services</a>
-        <a href="#system" class="nav-link">System</a>
         <a href="#portfolio" class="nav-link">Portfolio</a>
         <a href="/blog/" class="nav-link">Blog</a>
         <a href="#contact" class="nav-link">Contact</a>
@@ -1816,80 +1666,6 @@
                         <li>Brand voice development</li>
                         <li>Educational content series</li>
                     </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- RHO System Section -->
-    <section id="system">
-        <div class="container">
-            <div class="system-intro reveal">
-                <span class="section-label">My Framework</span>
-                <div class="system-logo">THE <span>RHO</span> SYSTEM</div>
-                <div class="system-acronym">
-                    <div class="system-acronym-item">
-                        <span>R</span> Retention
-                    </div>
-                    <div class="system-acronym-item">
-                        <span>H</span> Health
-                    </div>
-                    <div class="system-acronym-item">
-                        <span>O</span> Optimization
-                    </div>
-                </div>
-                <p class="section-subtitle">
-                    The framework behind every client build. Your community grows without increasing workload.
-                </p>
-            </div>
-
-            <div class="system-grid">
-                <div class="system-card reveal">
-                    <div class="system-card-letter">R</div>
-                    <h3>Retention Engineering</h3>
-                    <div class="system-card-subtitle">Keep Members Engaged</div>
-                    <p>Creating predictable engagement through systemized activation, event cycles, and automated onboarding.</p>
-                    <div class="system-deliverables">
-                        <h4>Deliverables</h4>
-                        <ul>
-                            <li>Auto-onboarding sequences</li>
-                            <li>Engagement loops & event cadence</li>
-                            <li>Retention dashboards</li>
-                            <li>Member segmentation</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="system-card reveal reveal-delay-1">
-                    <div class="system-card-letter">H</div>
-                    <h3>Health Protection</h3>
-                    <div class="system-card-subtitle">Safeguard Your Culture</div>
-                    <p>Building safety, culture, and moderation systems that keep the community stable and thriving.</p>
-                    <div class="system-deliverables">
-                        <h4>Deliverables</h4>
-                        <ul>
-                            <li>Moderation ladders</li>
-                            <li>Anti-scam workflows</li>
-                            <li>Incident detection bots</li>
-                            <li>Escalation protocols</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="system-card reveal reveal-delay-2">
-                    <div class="system-card-letter">O</div>
-                    <h3>Optimization & Automation</h3>
-                    <div class="system-card-subtitle">The Backbone of Scale</div>
-                    <p>Implementing AI-powered systems that handle repetitive tasks so you can focus on growth.</p>
-                    <div class="system-deliverables">
-                        <h4>Deliverables</h4>
-                        <ul>
-                            <li>AI agents & support workflows</li>
-                            <li>CRM integrations</li>
-                            <li>Founder productivity workflows</li>
-                            <li>24/7 automated responses</li>
-                        </ul>
-                    </div>
                 </div>
             </div>
         </div>
